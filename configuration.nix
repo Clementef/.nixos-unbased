@@ -171,6 +171,7 @@ in {
       # KDE
       kdePackages.kclock
       kdePackages.kcolorchooser
+      kdePackages.kdenlive
       kdePackages.arianna #ereader
       vlc
       keepassxc
@@ -215,6 +216,7 @@ in {
       lazygit
       # download manager
       uget
+      kdePackages.kdenlive
     ];
   };
 
