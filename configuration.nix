@@ -196,8 +196,6 @@ in {
       parted
       btrfs-progs
       compsize
-      # cloud storage
-      rclone
     ];
   };
 
