@@ -196,6 +196,8 @@ in {
       parted
       btrfs-progs
       compsize
+      poppler-utils # pdf tools
+      imagemagick # image tools
     ];
   };
 
