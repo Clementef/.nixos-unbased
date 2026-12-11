@@ -114,6 +114,9 @@ in {
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
+  # needed for libimobiledevice iphone connection
+  services.usbmuxd.enable = true;
+
   # kde plasma
   services.desktopManager.plasma6.enable = true;
 
@@ -198,6 +201,9 @@ in {
       compsize
       poppler-utils # pdf tools
       imagemagick # image tools
+      # iphone connection
+      libimobiledevice
+      ifuse # optional, to mount using 'ifuse'
     ];
   };
 
