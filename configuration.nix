@@ -203,7 +203,6 @@ in {
       imagemagick # image tools
       # iphone connection
       libimobiledevice
-      ifuse # optional, to mount using 'ifuse'
     ];
   };
 
