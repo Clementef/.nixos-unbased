@@ -181,7 +181,10 @@ in {
       # runescape
       # bolt-launcher
       # runelite
+      # neovim
       neovim
+      tree-sitter
+      gcc
       lazygit
       ripgrep
       fd
