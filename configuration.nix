@@ -206,6 +206,7 @@ in {
       imagemagick # image tools
       # iphone connection
       libimobiledevice
+      ifuse
     ];
   };
 
