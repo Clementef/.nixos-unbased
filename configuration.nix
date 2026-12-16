@@ -226,6 +226,7 @@ in {
       # download manager
       uget
       kdePackages.kdenlive
+      digikam
     ];
   };
 
