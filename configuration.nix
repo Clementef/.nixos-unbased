@@ -140,6 +140,7 @@ in {
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.clem = {
     isNormalUser = true;
+    uid = 1000;
     description = "clem";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
