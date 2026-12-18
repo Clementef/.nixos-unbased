@@ -129,6 +129,11 @@ in {
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+    settings = {
+      Users = {
+        HideUsers = "test";
+      };
+    };
   };
 
   security.polkit.enable = true;
