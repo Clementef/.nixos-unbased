@@ -124,6 +124,7 @@ in {
     kdePackages.kate
     kdePackages.discover
     kdePackages.qrca
+    kdePackages.okular
   ];
 
   services.displayManager.sddm = {
