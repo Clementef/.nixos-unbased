@@ -143,10 +143,11 @@ in {
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.clem = {
+  users.users.main = {
     isNormalUser = true;
     uid = 1000;
-    description = "clem";
+    home = "/home/main";
+    description = "main";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       obsidian
