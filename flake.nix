@@ -1,6 +1,6 @@
 {
 
-  description = "framwework flake";
+  description = "modular nixos config";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
@@ -8,11 +8,11 @@
 
   outputs = { self, nixpkgs, ... } @ inputs : {
     nixosConfigurations = {
-      nixos = nixpkgs.lib.nixosSystem {
+      laptop = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
-          ./configuration.nix
+          ./hosts/laptop
         ];
       };
     };
