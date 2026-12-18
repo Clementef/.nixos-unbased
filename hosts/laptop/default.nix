@@ -137,12 +137,6 @@ in {
     };
   };
 
-  security.polkit.enable = true;
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true; # Wayland compositor portal support
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.main = {
     isNormalUser = true;
