@@ -2,15 +2,17 @@
   imports = [
     ./bootloader.nix
     ./locale.nix
-    ./networking.nix
-    ./printing.nix
-    ./audio.nix
-    ./desktop.nix
-    ./external_storage.nix
-    ./bluetooth.nix
-    ./packages.nix
     ./nix_options.nix
-    ./auto_rotate.nix
+    ./packages.nix
+
+    # togglable modules
+    ./togglable/audio.nix
+    ./togglable/auto_rotate.nix
+    ./togglable/bluetooth.nix
+    ./togglable/desktop.nix
+    ./togglable/external_storage.nix
+    ./togglable/networking.nix
+    ./togglable/printing.nix
 
     # users
     ./users/main.nix
