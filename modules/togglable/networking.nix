@@ -16,5 +16,9 @@
     openFirewall = true;
   };
 
-  services.mullvad-vpn.gui.enable = true;
+  services.mullvad-vpn = {
+    enable = true;
+    # gui temporarily disabled due to version mismatch
+    # gui.enable = true;
+  };
 }
