@@ -12,11 +12,14 @@
   services.desktopManager.plasma6.enable = true;
 
   environment.plasma6.excludePackages = with pkgs; [
-    kdePackages.kate
-    kdePackages.discover
-    kdePackages.qrca
-    kdePackages.okular
+    kdePackages.kate # kde IDE
+    kdePackages.discover # kde software store
+    kdePackages.qrca # kq code scanner
+    kdePackages.okular # kde pdf viewer
   ];
+
+  # also exclude kde personal information manager packages
+  programs.kde-pim.enable = false;
 
   services.displayManager.sddm = {
     enable = true;

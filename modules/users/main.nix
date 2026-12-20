@@ -63,7 +63,6 @@
       # diagnostic utilities
       usbutils
       pciutils
-      cryptomator
       # BTRFS partition tools
       parted
       btrfs-progs
