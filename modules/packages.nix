@@ -17,8 +17,6 @@
     unzip
     findutils
     coreutils
-    wl-clipboard
-    wayland-utils # Wayland utilities
   ];
 
   # Install firefox.

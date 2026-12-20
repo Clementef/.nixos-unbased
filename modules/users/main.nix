@@ -37,11 +37,6 @@
       # music
       yt-dlp
       audacity
-      # KDE
-      kdePackages.kclock
-      kdePackages.kcolorchooser
-      kdePackages.kdenlive
-      kdePackages.arianna #ereader
       vlc
       keepassxc
       # runescape
