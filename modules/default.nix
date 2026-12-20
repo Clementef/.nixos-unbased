@@ -3,7 +3,9 @@
     ./bootloader.nix
     ./locale.nix
     ./nix_options.nix
-    ./packages.nix
+
+    # packages
+    ./packages
 
     # togglable modules
     ./togglable/audio.nix

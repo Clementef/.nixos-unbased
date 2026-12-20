@@ -8,7 +8,6 @@
     vim
     git
     wget
-    fzf
     htop
     lf
     tree
@@ -17,13 +16,19 @@
     unzip
     findutils
     coreutils
+    lm_sensors
+    usbutils
+    pciutils
+    parted
   ];
 
   # Install firefox.
   programs.firefox.enable = true;
 
   # locate utility
-  services.locate.enable = true;
-  services.locate.package = pkgs.mlocate;
+  services.locate = {
+    enable = true;
+    package = pkgs.mlocate;
+  };
 
 }

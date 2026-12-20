@@ -22,8 +22,10 @@
       alacritty
       qbittorrent
       veracrypt
+      # programming
       R
       python3
+      go
       # emulators retroarch
       (retroarch.withCores (cores: with cores; [
         fceumm          # NES
@@ -31,7 +33,6 @@
         gambatte        # GB and GBC
         mgba            # gba
         beetle-psx-hw   # ps1
-        pcsx2           # ps2 LRPS2
         genesis-plus-gx # sega genesis
       ]))
       # music
@@ -42,24 +43,15 @@
       # runescape
       # bolt-launcher
       # runelite
-      # neovim
       neovim
-      tree-sitter
-      gcc
+      tree-sitter # required for neovim-treesitter
+      gcc # required for tree-sitter
       lazygit
       ripgrep
-      fd
-      gnumake
-      libgcc
-      go
-      lm_sensors
+      fd # find alternative
       # download manager
       uget
-      # diagnostic utilities
-      usbutils
-      pciutils
       # BTRFS partition tools
-      parted
       btrfs-progs
       compsize
       poppler-utils # pdf tools
