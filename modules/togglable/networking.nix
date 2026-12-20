@@ -26,8 +26,7 @@ in
 
     services.mullvad-vpn = {
       enable = true;
-      # gui temporarily disabled due to version mismatch
-      # gui.enable = true;
+      gui.enable = true;
     };
   };
 }
