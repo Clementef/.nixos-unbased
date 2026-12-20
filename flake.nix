@@ -5,13 +5,17 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
-  outputs = { self, nixpkgs, ... } @ inputs : {
+  outputs = { self, nixpkgs, ... } @ inputs :
+  let
+    mkHost = hostname : nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [ ./hosts/${hostname} ];
+    };
+  in {
     nixosConfigurations = {
-      laptop = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/laptop ];
-      };
+      # define hosts here
+      laptop = mkHost "laptop";
     };
   };
 }
