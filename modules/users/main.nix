@@ -23,7 +23,7 @@
       qbittorrent
       veracrypt
       R
-      python315
+      python3
       # emulators retroarch
       (retroarch.withCores (cores: with cores; [
         fceumm          # NES
