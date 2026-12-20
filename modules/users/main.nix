@@ -15,7 +15,7 @@
       discord
       bitwarden-desktop
       # libreoffice and dictionary
-      libreoffice-qt
+      libreoffice-qt-stable
       hunspell
       hunspellDicts.en_US
       # terminal emulator
