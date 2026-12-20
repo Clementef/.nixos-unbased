@@ -1,5 +1,4 @@
 {
-
   description = "modular nixos config";
 
   inputs = {
@@ -11,9 +10,7 @@
       laptop = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/laptop
-        ];
+        modules = [ ./hosts/laptop ];
       };
     };
   };
