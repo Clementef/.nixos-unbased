@@ -11,6 +11,7 @@
   system.stateVersion = "25.11";
 
   my.audio.enable = true;
+  my.networking.enable = true;
   my.bluetooth.enable = true;
   my.printing.enable = true;
   my.desktop.enable = true;
