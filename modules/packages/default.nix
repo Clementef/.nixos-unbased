@@ -31,4 +31,16 @@
     package = pkgs.mlocate;
   };
 
+  # enable fzf autocomplete for shell
+  programs.fzf = {
+    fuzzyCompletion = true;
+    keybindings = true;
+  };
+
+  # make fd the default for fzf autocomplete
+  environment.variables = {
+    FZF_DEFAULT_COMMAND = "fd --type f --hidden --exclude .git";
+    FZF_CTRL_T_COMMAND = "fd --type f --hidden --exclude .git";
+    FZF_ALT_C_COMMAND = "fd --type d --hidden --exclude .git";
+  };
 }
