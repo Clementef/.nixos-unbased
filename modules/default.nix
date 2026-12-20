@@ -10,7 +10,7 @@
     ./bluetooth.nix
     ./packages.nix
     ./nix_options.nix
-    ./auto_rotation.nix
+    ./auto_rotate.nix
 
     # users
     ./users/main.nix

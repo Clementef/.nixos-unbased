@@ -9,4 +9,6 @@
 
   networking.hostName = "laptop";
   system.stateVersion = "25.11";
+
+  my.autoRotate.enable = true;
 }
