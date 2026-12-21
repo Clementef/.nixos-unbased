@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
-  outputs = { self, nixpkgs, ... } @ inputs : {
+  outputs = { self, nixpkgs, ... } @ inputs :
   let
     mkHost = hostname : nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
