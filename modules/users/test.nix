@@ -10,8 +10,9 @@
   };
 
 
-  my.users.main.userPackageSets = [
+  my.users.test.userPackageSets = [
     "graphical"
     "media"
+    "encryption"
   ];
 }

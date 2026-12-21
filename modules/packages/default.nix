@@ -4,6 +4,7 @@
   # list of available package sets
   imports = [
     ./system.nix # included by default
+    # package sets
     ./encryption.nix
     ./graphical.nix
     ./iphone.nix
