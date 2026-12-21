@@ -9,9 +9,7 @@
     hunspellDicts.en_US
     alacritty # terminal emulator
     qbittorrent # torrent manager
-    anki # flashcards
     mullvad-browser # anti-finterprinting browser
     uget # download manager
-    bitwarden-desktop # password manager
   ];
 }

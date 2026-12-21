@@ -11,6 +11,8 @@
     packages = with pkgs; [
       obsidian
       discord
+      bitwarden-desktop # password manager
+      anki # flashcards
     ];
   };
 
