@@ -16,8 +16,11 @@ in
     # Enable touchpad support (enabled default in most desktopManager).
     # services.xserver.libinput.enable = true;
 
-    # kde plasma
-    services.desktopManager.plasma6.enable = true;
+    # kde plasma and default display manager
+    services = {
+      desktopManager.plasma6.enable = true;
+      displayManager.plasma-login-manager.enable = true;
+    };
 
     environment.plasma6.excludePackages = with pkgs; [
       kdePackages.kate # kde IDE
@@ -37,16 +40,6 @@ in
 
     # also exclude kde personal information manager packages
     programs.kde-pim.enable = false;
-
-    services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-      settings = {
-        Users = {
-          HideUsers = "test";
-        };
-      };
-    };
 
     fonts = {
       fontDir.enable = true;
