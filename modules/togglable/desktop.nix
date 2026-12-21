@@ -30,8 +30,6 @@ in
       # KDE
       kdePackages.kclock
       kdePackages.kcolorchooser
-      kdePackages.kdenlive
-      kdePackages.arianna #ereader
       # wayland
       wl-clipboard
       wayland-utils # Wayland utilities

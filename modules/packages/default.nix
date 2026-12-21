@@ -1,46 +1,37 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-  # Some programs need SUID wrappers, can be configured further or are
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    vim
-    git
-    wget
-    htop
-    lf
-    tree
-    tmux
-    zip
-    unzip
-    findutils
-    coreutils
-    lm_sensors
-    usbutils
-    pciutils
-    parted
+  # list of available package sets
+  imports = [
+    ./system.nix # included by default
+    ./encryption.nix
+    ./graphical.nix
+    ./iphone.nix
+    ./media.nix
+    ./programming.nix
+    ./retroarch.nix
+    ./runescape.nix
   ];
 
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # locate utility
-  services.locate = {
-    enable = true;
-    package = pkgs.mlocate;
+  # define a package set
+  options.my.packageSets = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.listOf lib.types.package);
+    default = { };
   };
 
-  # enable fzf autocomplete for shell
-  programs.fzf = {
-    fuzzyCompletion = true;
-    keybindings = true;
+  # define sets used by a specific user
+  options.my.users = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.submodule {
+      options.userPackageSets = lib.mkOption {
+        type = lib.types.listOf (lib.types.enum (lib.attrNames config.my.packageSets));
+        default = [ ];
+      };
+    });
+    default = { };
   };
 
-  # make fd the default for fzf autocomplete
-  environment.variables = {
-    FZF_DEFAULT_COMMAND = "fd --type f --hidden --exclude .git";
-    FZF_CTRL_T_COMMAND = "fd --type f --hidden --exclude .git";
-    FZF_ALT_C_COMMAND = "fd --type d --hidden --exclude .git";
-  };
-}
+  # join requested package sets for each user
+  config.users.users = lib.mapAttrs (name: u: {
+    packages = lib.concatMap (s: config.my.packageSets.${s}) u.userPackageSets;
+  }) config.my.users;}
+
