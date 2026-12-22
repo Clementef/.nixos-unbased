@@ -5,19 +5,19 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    vim
-    git
-    wget
-    htop
-    lf
-    tree
-    tmux
-    zip
-    unzip
-    findutils
-    coreutils
-    lm_sensors
-    parted
+    vim # text editor
+    git # version control
+    wget # cli network downloader
+    htop # tui process viewer
+    lf # tui file manager
+    tree # list directories in tree format
+    tmux # terminal multiplexer
+    zip unzip # zip utilities
+    findutils # GNU find utilities
+    coreutils # GNU core utilities
+    lm_sensors # sensors information
+    usbutils # lsusb
+    parted # partition manager
     ripgrep # grep alternative, telescope dependency
     fd # find alternative, telescope dependency
   ];
