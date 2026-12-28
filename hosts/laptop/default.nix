@@ -14,6 +14,7 @@
   my.networking.enable = true;
   my.bluetooth.enable = true;
   my.printing.enable = true;
+  my.scanning.enable = true;
   my.desktop.enable = true;
   my.externalStorage.enable = true;
   my.autoRotate.enable = true;

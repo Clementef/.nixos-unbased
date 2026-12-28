@@ -15,6 +15,7 @@
     ./togglable/external_storage.nix
     ./togglable/networking.nix
     ./togglable/printing.nix
+    ./togglable/scanning.nix
 
     # users
     ./users/main.nix
