@@ -3,7 +3,6 @@
 {
   # list of available package sets
   imports = [
-    ./system.nix # included by default
     # package sets
     ./encryption.nix
     ./graphical.nix
@@ -12,6 +11,7 @@
     ./programming.nix
     ./retroarch.nix
     ./runescape.nix
+    ./system.nix # included by default
   ];
 
   # define a package set
