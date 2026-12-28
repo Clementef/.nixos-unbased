@@ -18,4 +18,8 @@
   my.desktop.enable = true;
   my.externalStorage.enable = true;
   my.autoRotate.enable = true;
+
+  # users
+  my.mainuser.enable = true;
+  my.testuser.enable = true;
 }

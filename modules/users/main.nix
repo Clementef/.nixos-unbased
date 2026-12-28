@@ -1,36 +1,44 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
+let
+  cfg = config.my.mainuser;
+in
 {
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.main = {
-    isNormalUser = true;
-    uid = 1000;
-    home = "/home/main";
-    description = "main";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      obsidian
-      discord
-      bitwarden-desktop # password manager
-      anki # flashcards
-    ];
+  options.my.mainuser = {
+    enable = lib.mkEnableOption "main user";
   };
 
-  my.users.main.userPackageSets = [
-    "encryption"
-    "graphical"
-    "iphone"
-    "media"
-    "programming"
-    "retroarch"
-  ];
+  config = lib.mkIf cfg.enable {
+    # Define a user account. Don't forget to set a password with ‘passwd’.
+    users.users.main = {
+      isNormalUser = true;
+      uid = 1000;
+      home = "/home/main";
+      description = "main";
+      extraGroups = [ "networkmanager" "wheel" ];
+      packages = with pkgs; [
+        obsidian
+        discord
+        bitwarden-desktop # password manager
+        anki # flashcards
+      ];
+    };
 
-  # electron needed for obsidian
-  nixpkgs.config.permittedInsecurePackages = [
-    "electron-39.8.10"
-  ];
+    my.users.main.userPackageSets = [
+      "encryption"
+      "graphical"
+      "iphone"
+      "media"
+      "programming"
+      "retroarch"
+    ];
 
-  # needed for libimobiledevice iphone connection
-  services.usbmuxd.enable = true;
+    # electron needed for obsidian
+    nixpkgs.config.permittedInsecurePackages = [
+      "electron-39.8.10"
+    ];
 
+    # needed for libimobiledevice iphone connection
+    services.usbmuxd.enable = true;
+  };
 }
