@@ -16,6 +16,7 @@
     nixosConfigurations = {
       # define hosts here
       laptop = mkHost "laptop";
+      nas = mkHost "nas";
     };
   };
 }
