@@ -27,7 +27,6 @@ in
     my.users.main.userPackageSets = [
       "encryption"
       "graphical"
-      "iphone"
       "media"
       "programming"
       "retroarch"
@@ -37,8 +36,5 @@ in
     nixpkgs.config.permittedInsecurePackages = [
       "electron-39.8.10"
     ];
-
-    # needed for libimobiledevice iphone connection
-    services.usbmuxd.enable = true;
   };
 }
