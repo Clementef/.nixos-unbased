@@ -10,8 +10,16 @@
   networking.hostName = "laptop";
   system.stateVersion = "25.11";
 
+  my.networking = {
+    enable = true;
+    avahi.enable = true;
+    mullvad = {
+      enable = true;
+      gui.enable = true;
+    };
+  };
+
   my.audio.enable = true;
-  my.networking.enable = true;
   my.bluetooth.enable = true;
   my.printing.enable = true;
   my.scanning.enable = true;
