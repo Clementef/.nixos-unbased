@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 {
   # list of available package sets
@@ -22,17 +22,19 @@
 
   # define sets used by a specific user
   options.my.users = lib.mkOption {
-    type = lib.types.attrsOf (lib.types.submodule {
-      options.userPackageSets = lib.mkOption {
-        type = lib.types.listOf (lib.types.enum (lib.attrNames config.my.packageSets));
-        default = [ ];
-      };
-    });
+    type = lib.types.attrsOf (
+      lib.types.submodule {
+        options.userPackageSets = lib.mkOption {
+          type = lib.types.listOf (lib.types.enum (lib.attrNames config.my.packageSets));
+          default = [ ];
+        };
+      }
+    );
     default = { };
   };
 
   # join requested package sets for each user
   config.users.users = lib.mapAttrs (name: u: {
     packages = lib.concatMap (s: config.my.packageSets.${s}) u.userPackageSets;
-  }) config.my.users;}
-
+  }) config.my.users;
+}
