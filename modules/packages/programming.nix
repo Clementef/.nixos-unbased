@@ -11,6 +11,7 @@
       tree-sitter # required for neovim-treesitter
       gcc # required for tree-sitter
       lazygit # git tui helper
+      cargo # needed for nil (nix LSP)
   ];
 }
 
